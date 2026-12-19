@@ -1,5 +1,5 @@
 {
-  "note": "The Wells Fargo and coworker examples are paraphrases because their original message bodies were not provided. The Coinbase and PayPal examples are transcribed from the user's supplied test details with personal, account, and transaction identifiers redacted. Redactions can affect model scores; recorded probabilities are from the original unredacted tests.",
+  "note": "The Wells Fargo and coworker examples are paraphrases because their original message bodies were not provided. The Coinbase and PayPal examples are transcribed from the user's supplied test details with personal, account, and transaction identifiers redacted. SPF/DKIM results were not supplied, so pass is used as a neutral placeholder for those fields. Redactions and unavailable headers affect model scores; recorded probabilities are from the original unredacted tests.",
   "emails": [
   {
     "case": "Wells Fargo phishing spoof (clean text)",
