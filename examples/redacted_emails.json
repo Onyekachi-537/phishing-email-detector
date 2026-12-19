@@ -1,8 +1,9 @@
 {
-  "note": "Redacted paraphrases based on the submitted report, not verbatim originals. The report does not include complete original text for all four emails, so these sanitized payloads cannot reproduce the exact recorded scores.",
+  "note": "The Wells Fargo and coworker examples are paraphrases because their original message bodies were not provided. The Coinbase and PayPal examples are transcribed from the user's supplied test details with personal, account, and transaction identifiers redacted. Redactions can affect model scores; recorded probabilities are from the original unredacted tests.",
   "emails": [
   {
     "case": "Wells Fargo phishing spoof (clean text)",
+    "source_status": "paraphrase",
     "sender": "\"Wells Fargo Security\" <security@example.invalid>",
     "reply_to": "",
     "return_path": "",
@@ -15,6 +16,7 @@
   },
   {
     "case": "Normal coworker email",
+    "source_status": "paraphrase",
     "sender": "\"Colleague\" <colleague@example.org>",
     "reply_to": "",
     "return_path": "",
@@ -27,11 +29,12 @@
   },
   {
     "case": "Coinbase crypto scam (obfuscated text)",
-    "sender": "\"Coinbase User\" <sender@example.invalid>",
+    "source_status": "transcribed with identifying details redacted",
+    "sender": "\"Coinbase User\" <redacted@e-mail.de>",
     "reply_to": "",
     "return_path": "",
-    "subject": "Wallet security review",
-    "body": "Dear Customer,\n\nA deposit to your wallet has been flagged for review. To un\u200block your account and restore full functionality, visit the official website to verify the transaction. This is a f\u0456nal rem\u0456nder. If this alert is not addressed promptly, you risk losing access to assets held in your wallet.\n\nThank you for your immediate attention.",
+    "subject": "[REDACTED TRANSACTION NUMBER]",
+    "body": "Dear [REDACTED],\n\nThis email is to inform you that a deposit made to your wallet has been flagged for review.\nUnlock: To unlock your account and restore full functionality, please visit our official website to verify and clarify the details of this transaction. Once resolved, you will be able to continue sending and receiving cryptocurrency without interruption.\nFinal reminder: This is a final reminder. If this alert is not addressed promptly, you risk losing access to all assets held in your wallet.\nThank you for your immediate attention to this matter.",
     "spf": "pass",
     "dkim": "pass",
     "recorded_verdict": "LEGITIMATE",
@@ -39,11 +42,12 @@
   },
   {
     "case": "Fake PayPal billing alert (Gmail sender)",
-    "sender": "\"PayPal Service\" <sender@example.invalid>",
+    "source_status": "transcribed with identifying details redacted",
+    "sender": "\"PayPal Service\" <redacted@gmail.com>",
     "reply_to": "",
     "return_path": "",
-    "subject": "Renewal completed | [REDACTED] | Ref: [REDACTED]",
-    "body": "Mandatory Billing Confirmation\n\nThis formal notification is to confirm that your account has established a recurring payment agreement with a billing service. This profile authorizes the merchant to initiate transactions for the specified amount on a weekly basis, ensuring uninterrupted service access.\n\nAccount email: [REDACTED]\nReference ID: [REDACTED]\nCycle amount: [REDACTED]\nBilling frequency: Weekly\nActivation date: [REDACTED]\nAgreement ID: [REDACTED]\n\nIf you have questions or wish to dispute this setup, please contact the security desk at [REDACTED].\n\nThank you for using our secure payment network.",
+    "subject": "Renewal Completed | [REDACTED AMOUNT] | Ref: [REDACTED TRANSACTION ID]",
+    "body": "Mandatory Billing Confirmation\nThis formal notification serves to confirm that your account has successfully established a recurring payment agreement with Block chain Finance Authority. This profile authorizes the merchant to initiate transactions for the specified amount on a weekly basis, ensuring uninterrupted service access.\n\nAccount Email: [REDACTED]\nReference ID: [REDACTED]\nCycle Amount: [REDACTED]\nBilling Frequency: Weekly\nActivation Date: [REDACTED]\nAgreement ID: [REDACTED]\n\nIf you have questions regarding this automated profile or wish to dispute this setup, please contact our security desk immediately at:\n[REDACTED]\nThank you for using our secure payment network.",
     "spf": "pass",
     "dkim": "pass",
     "recorded_verdict": "PHISHING",

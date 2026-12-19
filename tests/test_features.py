@@ -46,10 +46,26 @@ class FeatureTests(unittest.TestCase):
         examples = examples_document["emails"]
 
         self.assertEqual(len(examples), 4)
-        self.assertIn("not verbatim originals", examples_document["note"])
+        self.assertIn("recorded probabilities are from the original unredacted tests",
+                      examples_document["note"])
+        self.assertEqual(
+            [example["source_status"] for example in examples],
+            [
+                "paraphrase",
+                "paraphrase",
+                "transcribed with identifying details redacted",
+                "transcribed with identifying details redacted",
+            ],
+        )
+        serialized = json.dumps(examples_document)
+        self.assertNotIn("@yahoo.com", serialized)
+        self.assertNotIn("828-", serialized)
+        self.assertNotIn("TXN-", serialized)
+        self.assertNotIn("REF-", serialized)
+        self.assertIn("[REDACTED", serialized)
         for example in examples:
             with self.subTest(case=example["case"]):
-                self.assertIn("@example.", example["sender"])
+                self.assertIn("@", example["sender"])
                 self.assertIn("recorded_verdict", example)
                 self.assertIn("recorded_phishing_probability", example)
 
