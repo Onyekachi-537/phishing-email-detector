@@ -4,7 +4,7 @@ A Python machine-learning prototype that classifies an email as phishing or legi
 
 ## Project status
 
-This project is being offered as a **Community Project** and invites help to improve the detector. It has not been approved or adopted by ODIPA. A redacted portfolio copy is available at [`docs/phishing-email-detector-portfolio.pdf`](docs/phishing-email-detector-portfolio.pdf).
+This project is being offered as a **Community Project** and invites help to improve the detector. It has not been approved or adopted by ODIPA. A redacted portfolio copy is available at [`Create a Phishing Email Detector- PDF.pdf`](Create%20a%20Phishing%20Email%20Detector-%20PDF.pdf).
 
 ## Important limitations
 
@@ -74,7 +74,7 @@ Please open an issue to discuss a substantial change before submitting a pull re
 - `src/evaluate_examples.py` - reruns the four redacted example cases against a trained model
 - `src/detect.py` - single-email classification and signal explanations
 - `examples/redacted_emails.json` - four anonymized email examples and recorded results
-- `docs/phishing-email-detector-portfolio.pdf` - sanitized project screenshots and summary
+- `Create a Phishing Email Detector- PDF.pdf` - redacted project screenshots and summary
 - `tests/` - unit tests
 
 ## Future improvements
