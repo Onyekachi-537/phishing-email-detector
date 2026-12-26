@@ -35,6 +35,8 @@ python src/detect.py --from "PayPal Service <x@gmail.com>" \
   --body "Act now to verify your password"
 ```
 
+**Known miss:** the PayPal command above returned **LEGITIMATE** at **1.5% phishing probability** in the reported run. It is included to document a limitation, not as a successful-detection example. The model's output is not a security guarantee.
+
 Generation writes `data/emails.csv`; training evaluates Logistic Regression and Random Forest and saves the selected model in `models/`. `evaluate_examples.py` scores the four sanitized cases and prints the recorded result for comparison. `detect.py` expects the model to have been trained first. SPF and DKIM values are inputs to the detector; it does not fetch or verify authentication records itself.
 
 ## Tests
@@ -74,6 +76,7 @@ Please open an issue to discuss a substantial change before submitting a pull re
 - `src/evaluate_examples.py` - reruns the four redacted example cases against a trained model
 - `src/detect.py` - single-email classification and signal explanations
 - `examples/redacted_emails.json` - four anonymized email examples and recorded results
+- `phishing_detector.zip` - older archive; the source files, tests, and examples in this repository are the current project copy
 - `Create a Phishing Email Detector- PDF.pdf` - redacted project screenshots and summary
 - `tests/` - unit tests
 
